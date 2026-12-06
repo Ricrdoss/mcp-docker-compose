@@ -1,0 +1,51 @@
+{
+  "name": "mcp-docker-compose",
+  "version": "0.1.0",
+  "description": "MCP server giving AI coding agents safe, structured access to local Docker Compose services, logs, configuration inspection, and service restarts.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "mcp-docker-compose": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "lint": "tsc -p tsconfig.test.json --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "docker",
+    "docker-compose",
+    "devops",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/mcp-docker-compose.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/mcp-docker-compose/issues"
+  },
+  "homepage": "https://github.com/your-org/mcp-docker-compose#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
